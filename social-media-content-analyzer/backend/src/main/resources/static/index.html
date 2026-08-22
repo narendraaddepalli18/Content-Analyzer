@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ContentLens social media content intelligence analyzer">
+    <title>ContentLens · Content Intelligence</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+        <a class="brand" href="#analyzer" aria-label="ContentLens home">
+            <span class="brand-mark">CL</span>
+            <span><strong>ContentLens</strong><small>Content Intelligence</small></span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+            <a class="nav-link active" href="#analyzer">Analyzer</a>
+            <a class="nav-link" href="#history">History</a>
+            <a class="nav-link" href="#insights">Insights</a>
+            <a class="nav-link" href="#about">About</a>
+        </nav>
+        <div class="header-actions">
+            <span class="system-status"><i></i> System Ready</span>
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"></button>
+            <button class="menu-btn icon-btn" id="menuToggle" aria-label="Open menu"></button>
+        </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#analyzer">Analyzer</a><a href="#history">History</a>
+        <a href="#insights">Insights</a><a href="#about">About</a>
+    </div>
+</header>
+
+<main id="analyzer">
+<section class="hero section">
+    <div class="container hero-grid">
+        <div class="hero-copy reveal">
+            <span class="eyebrow">CONTENT INTELLIGENCE PLATFORM</span>
+            <h1>Understand your content.<br><span>Improve what you publish.</span></h1>
+            <p>Upload your content and get a clear breakdown of engagement, tone, readability and opportunities for improvement.</p>
+            <div class="trust-row"><span>✓ PDF + Image Support</span><span>✓ 10 MB Maximum</span></div>
+        </div>
+        <div class="hero-preview reveal delay-2">
+            <div class="preview-top"><span>CONTENT HEALTH</span><span class="live-dot"></span></div>
+            <div class="preview-score"><b>82</b><small>Strong</small></div>
+            <div class="mini-bars">
+                <div><span>Engagement</span><i><em style="width:82%"></em></i></div>
+                <div><span>Clarity</span><i><em style="width:86%"></em></i></div>
+                <div><span>Tone</span><i><em style="width:78%"></em></i></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section workspace-section">
+<div class="container">
+    <div class="section-heading reveal">
+        <div><span class="eyebrow">ANALYZE</span><h2>Turn a document into useful signals.</h2></div>
+        <p>PDFBox handles text PDFs. Tesseract OCR reads images. Everything is processed locally by the Spring Boot service.</p>
+    </div>
+
+    <article class="upload-card reveal" id="uploadCard">
+        <div class="upload-content" id="dropZone">
+            <div class="upload-icon" id="uploadIcon"></div>
+            <h3 id="dropTitle">Drop your content here</h3>
+            <p id="dropSubtitle">or browse from your computer</p>
+            <button class="btn primary" id="chooseFile">Choose file <span>↗</span></button>
+            <input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" hidden>
+            <small>PDF · PNG · JPG · JPEG &nbsp;·&nbsp; Maximum 10 MB</small>
+        </div>
+        <div class="file-preview hidden" id="filePreview">
+            <div class="file-thumb" id="fileThumb"></div>
+            <div class="file-meta"><strong id="fileName"></strong><span id="fileDetails"></span></div>
+            <button class="icon-btn" id="removeFile" aria-label="Remove selected file"></button>
+        </div>
+        <button class="btn primary analyze-btn" id="analyzeBtn" disabled>Analyze Content <span>→</span></button>
+    </article>
+
+    <div class="loading-panel hidden" id="loadingPanel" aria-live="polite">
+        <div class="loader-orbit"></div>
+        <div><strong>Analyzing your content...</strong><span>Extracting and evaluating content signals</span></div>
+        <div class="stages">
+            <span class="stage done" data-stage="0">✓ File received</span>
+            <span class="stage current" data-stage="1">● Extracting content</span>
+            <span class="stage" data-stage="2">○ Analyzing signals</span>
+            <span class="stage" data-stage="3">○ Building report</span>
+        </div>
+    </div>
+
+    <div class="error-panel hidden" id="errorPanel" role="alert"></div>
+</div>
+</section>
+
+<section class="section results-section hidden" id="results">
+<div class="container">
+    <div class="report-head reveal">
+        <div><span class="eyebrow">CONTENT REPORT</span><h2 id="reportFileName">Analysis report</h2><p id="reportDate"></p></div>
+        <div class="button-row"><button class="btn secondary" id="newAnalysis">New Analysis</button><button class="btn primary" id="downloadReport">Download Report</button></div>
+    </div>
+
+    <div class="summary-grid reveal">
+        <article class="score-card">
+            <div class="card-label">ENGAGEMENT SCORE</div>
+            <div class="score-ring" id="scoreRing"><div><b id="scoreValue">0</b><span>/ 100</span></div></div>
+            <strong id="qualityValue">Strong</strong>
+        </article>
+        <article class="summary-card"><span>CONTENT QUALITY</span><b id="qualitySummary">Strong</b><small>Overall signal balance</small></article>
+        <article class="summary-card"><span>SENTIMENT</span><b id="sentimentSummary">Positive</b><small>Detected tone</small></article>
+        <article class="summary-card"><span>READING TIME</span><b id="readingSummary">1 min</b><small>Estimated at 200 WPM</small></article>
+    </div>
+
+    <div class="metric-grid reveal" id="metricGrid"></div>
+
+    <div class="two-col reveal" id="insights">
+        <article class="panel health-panel">
+            <div class="panel-head"><div><span class="eyebrow">SIGNALS</span><h3>Content health</h3></div></div>
+            <div class="progress-list" id="healthBars"></div>
+        </article>
+        <article class="panel sentiment-panel">
+            <div class="panel-head"><div><span class="eyebrow">TONE</span><h3>Sentiment</h3></div></div>
+            <div class="sentiment-visual" id="sentimentVisual"></div>
+        </article>
+    </div>
+
+    <div class="two-col reveal">
+        <article class="panel content-panel">
+            <div class="panel-head"><div><span class="eyebrow">EXTRACTED CONTENT</span><h3>Readable source text</h3></div><div class="button-row"><button class="btn small secondary" id="copyText">Copy</button><button class="btn small secondary" id="expandText">Expand</button></div></div>
+            <div class="text-viewer collapsed" id="textViewer"></div>
+        </article>
+        <article class="panel preview-panel">
+            <div class="panel-head"><div><span class="eyebrow">PREVIEW</span><h3>Content preview</h3></div></div>
+            <div class="social-preview" id="socialPreview"></div>
+        </article>
+    </div>
+
+    <div class="two-col reveal">
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">DISCOVERY</span><h3>Hashtag insights</h3></div></div><div id="hashtagInsights"></div></article>
+        <article class="panel"><div class="panel-head"><div><span class="eyebrow">SIGNALS</span><h3>Content signals</h3></div></div><div class="signal-grid" id="signalGrid"></div></article>
+    </div>
+
+    <article class="panel recommendations reveal" id="recommendations">
+        <div class="panel-head"><div><span class="eyebrow">IMPROVEMENT INSIGHTS</span><h3>What to improve next</h3></div><button class="btn small secondary" id="copyRecommendations">Copy insights</button></div>
+        <div id="recommendationList"></div>
+    </article>
+
+    <article class="panel reveal">
+        <div class="panel-head"><div><span class="eyebrow">TRANSPARENCY</span><h3>How your score was calculated</h3></div></div>
+        <div class="factor-list" id="factorList"></div>
+    </article>
+</div>
+</section>
+
+<section class="section history-section" id="history">
+<div class="container">
+    <div class="section-heading reveal"><div><span class="eyebrow">HISTORY</span><h2>Your recent analyses.</h2></div><button class="btn secondary" id="clearHistory">Clear history</button></div>
+    <div class="history-tools"><label class="search-box"><span>⌕</span><input id="historySearch" placeholder="Search by filename..." aria-label="Search history"></label><select id="historySort" aria-label="Sort history"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="high">Highest Score</option><option value="low">Lowest Score</option></select></div>
+    <div id="historyList" class="history-list"></div>
+</div>
+</section>
+
+<section class="section about-section" id="about">
+<div class="container about-grid reveal">
+    <div><span class="eyebrow">ABOUT CONTENTLENS</span><h2>A focused analyzer built for technical demonstration.</h2></div>
+    <div><p>ContentLens combines PDF extraction, OCR and deterministic content analysis into one understandable workflow. It intentionally avoids fake AI claims and external analytics libraries.</p><div class="tech-pills"><span>Java 21</span><span>Spring Boot</span><span>PDFBox</span><span>Tesseract</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
+</div>
+</section>
+</main>
+
+<footer><div class="container footer-inner"><div><strong>ContentLens</strong><span>Social Media Content Intelligence</span></div><span>Java · Spring Boot · PDFBox · Tesseract · Vanilla JS · <span id="year"></span></span></div></footer>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+<div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="icon-btn modal-close" id="modalClose" aria-label="Close"></button><h3 id="modalTitle">Clear analysis history?</h3><p>Are you sure you want to clear your analysis history?</p><div class="button-row"><button class="btn secondary" id="modalCancel">Cancel</button><button class="btn danger" id="modalConfirm">Clear History</button></div></div></div>
+</body>
+</html>

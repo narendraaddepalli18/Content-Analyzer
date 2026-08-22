@@ -1,0 +1,5 @@
+# Created at 2026-08-21T23:13:23.700
+Boot Manifest-JAR contains absolute paths in classpath 'D:\ContentLens-social-media-content-analyzer-fixed (1)\social-media-content-analyzer\backend\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+

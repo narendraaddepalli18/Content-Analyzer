@@ -1,0 +1,6 @@
+com\socialanalyzer\controller\AnalyzerController$FileTooLargeException.class
+com\socialanalyzer\service\ContentAnalyzerService.class
+com\socialanalyzer\config\WebConfig.class
+com\socialanalyzer\SocialMediaContentAnalyzerApplication.class
+com\socialanalyzer\service\DocumentExtractionService.class
+com\socialanalyzer\controller\AnalyzerController.class
